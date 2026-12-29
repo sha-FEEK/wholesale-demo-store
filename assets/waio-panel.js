@@ -261,7 +261,7 @@ class Panel {
     if(!target)return;
     if(this.nextStep==='save'){target.click();return;}
     target.scrollIntoView({behavior:calm?'instant':'smooth',block:'nearest'});
-    const el=target.matches('button, input')?target:target.querySelector('button:not(:disabled),input:not(:disabled)');
+    const el=target.matches('button, input')?target:target.querySelector('[data-k="'+this.nextStep+'"]:not(:disabled)')||target.querySelector('button:not(:disabled),input:not(:disabled)');
     el?.focus({preventScroll:true});
   }
   highlightStep(){

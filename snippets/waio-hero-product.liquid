@@ -15,8 +15,14 @@
   if product != blank
     assign name = product.title
     assign price = product.price
-    assign image = product.featured_image | image_url: width: 820
-    assign currency = cart.currency.iso_code
+    if product.featured_image != blank
+      assign image = product.featured_image | image_url: width: 820
+    else
+      capture image
+        render 'waio-sample-product', id: block.settings.sample, field: 'image'
+      endcapture
+    endif
+    assign money_format = shop.money_format | strip_html | escape
     assign amount = price | money
   else
     capture name
@@ -29,7 +35,7 @@
       render 'waio-sample-product', id: block.settings.sample, field: 'image'
     endcapture
     assign price = price | strip | plus: 0
-    assign currency = 'USD'
+    assign money_format = ''
     assign amount = price | divided_by: 100 | prepend: '$' | append: '.00'
   endif
   assign name = name | strip | escape
@@ -67,7 +73,7 @@
     data-p="{{ block.id }}"
     data-name="{{ name }}"
     data-price="{{ price }}"
-    data-currency="{{ currency }}"
+    data-money-format="{{ money_format }}"
     data-image="{{ image }}"
     aria-pressed="{{ pressed }}"
   >{{ name }}</button>

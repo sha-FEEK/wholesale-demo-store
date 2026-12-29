@@ -27,7 +27,7 @@ export function mount(root) {
     const started = loaders[root.dataset.waio]()
       .then((module) => module.default(root))
       .then((instance) => {
-        mounted.set(root, instance || true);
+        mounted.set(root, instance);
         reveal(root);
         return instance;
       })
@@ -134,7 +134,14 @@ document.addEventListener('click', (event) => {
 
   const anchor = target.closest('a[href^="#"]');
   const hash = anchor?.getAttribute('href').slice(1);
-  if (!hash || hash === 'top' || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (!hash || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (hash === 'top') {
+    // The main element starts below the header, so a plain jump would stop short of the top.
+    event.preventDefault();
+    history.pushState(null, '', location.pathname + location.search);
+    scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    return;
+  }
   const section = document.getElementById(hash);
   if (section || homeOf(hash)) {
     event.preventDefault();
@@ -153,14 +160,18 @@ document.addEventListener('pointerover', prepare, { passive: true });
 document.addEventListener('focusin', prepare);
 
 function openHash() {
-  const hash = decodeURIComponent(location.hash.slice(1));
+  let hash = location.hash.slice(1);
+  try {
+    hash = decodeURIComponent(hash);
+  } catch {
+    return; // not a link of ours
+  }
   if (!hash || hash === 'top') return;
   const section = document.getElementById(hash);
   if (section) scrollToElement(section);
   else goto(hash);
 }
 addEventListener('hashchange', openHash);
-addEventListener('popstate', openHash);
 
 /* ---------- start ---------- */
 

@@ -1,12 +1,7 @@
 {%- liquid
   assign feature = section.settings.feature
   assign anchor = section.settings.anchor | default: feature | handleize
-  capture styles
-    render 'waio-feature', id: feature, field: 'styles'
-  endcapture
 -%}
-
-{{ styles | strip | asset_url | stylesheet_tag }}
 
 <section
   class="sec{% if section.settings.background != 'plain' %} {{ section.settings.background }}{% endif %}"

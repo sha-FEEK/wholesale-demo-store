@@ -2,13 +2,34 @@
 import { $, $$, calm } from '@waio/core';
 import { panelOf } from '@waio/app';
 
+/* The shop's own money format, such as "${{amount}}" or "{{amount_with_comma_separator}} €". */
+function formatter(format) {
+  const styles = {
+    amount: [2, ',', '.'],
+    amount_no_decimals: [0, ',', '.'],
+    amount_with_comma_separator: [2, '.', ','],
+    amount_no_decimals_with_comma_separator: [0, '.', ','],
+    amount_with_apostrophe_separator: [2, "'", '.'],
+    amount_no_decimals_with_space_separator: [0, ' ', ','],
+    amount_with_space_separator: [2, ' ', ','],
+    amount_with_period_and_space_separator: [2, ' ', '.'],
+  };
+  return (value) =>
+    format.replace(/{{\s*(\w+)\s*}}/, (_, name) => {
+      const [digits, thousands, decimal] = styles[name] || styles.amount;
+      const [whole, cents] = value.toFixed(digits).split('.');
+      return whole.replace(/\B(?=(\d{3})+$)/g, thousands) + (cents ? decimal + cents : '');
+    });
+}
+
 export default function hero(root) {
   const chooser = $('.hero-choose', root);
+  if (!chooser) return; // no products in the section
   const products = $$('button', chooser).map((button) => ({
     key: button.dataset.p,
     name: button.dataset.name,
     price: Number(button.dataset.price) / 100,
-    money: new Intl.NumberFormat('en-US', { style: 'currency', currency: button.dataset.currency || 'USD' }),
+    money: formatter(button.dataset.moneyFormat || '${{amount}}'),
     image: button.dataset.image,
   }));
   if (!products.length) return;
@@ -20,7 +41,7 @@ export default function hero(root) {
   const max = Number(slider.max);
   const state = { key: products[0].key, wholesale: false, percent: Number(slider.value), adjusted: false };
 
-  const at = ({ price, money }) => money.format(state.wholesale ? price * (1 - state.percent / 100) : price);
+  const at = ({ price, money }) => money(state.wholesale ? price * (1 - state.percent / 100) : price);
 
   function flash() {
     if (calm) return;
@@ -49,7 +70,7 @@ export default function hero(root) {
       button.setAttribute('aria-pressed', String(button.dataset.p === state.key))
     );
     tip.textContent = state.wholesale
-      ? `You save ${product.money.format((product.price * state.percent) / 100)} per item`
+      ? `You save ${product.money((product.price * state.percent) / 100)} per item`
       : `Try Wholesale for ${state.percent}% off`;
     tip.classList.toggle('won', state.wholesale);
     $('#rateValue', root).textContent = `${state.percent}%`;
@@ -67,7 +88,7 @@ export default function hero(root) {
     if (state.wholesale) {
       now.className = 'off';
       const was = document.createElement('s');
-      was.textContent = product.money.format(product.price);
+      was.textContent = product.money(product.price);
       price.append(was);
     }
     if (document.activeElement === slider) return;

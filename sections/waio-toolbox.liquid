@@ -1,8 +1,4 @@
 {%- assign first = section.blocks.first -%}
-{%- if first != blank -%}
-  {%- capture styles -%}{%- render 'waio-feature', id: first.settings.feature, field: 'styles' -%}{%- endcapture -%}
-  {{ styles | strip | asset_url | stylesheet_tag }}
-{%- endif -%}
 {{ 'waio-toolbox.css' | asset_url | stylesheet_tag }}
 
 {%- capture options -%}
@@ -81,7 +77,9 @@
             {%- endif -%}
           </div>
           <div class="feature-cta">
-            {%- render 'waio-play-button', id: first.settings.feature, label: section.settings.play_label -%}
+            {%- if first != blank -%}
+              {%- render 'waio-play-button', id: first.settings.feature, label: section.settings.play_label -%}
+            {%- endif -%}
           </div>
         </div>
         <div
