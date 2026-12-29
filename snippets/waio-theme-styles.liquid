@@ -1,0 +1,17 @@
+{% doc %}
+  Font and colors of the wholesale demo that depend on theme settings or file addresses.
+{% enddoc %}
+
+{% style %}
+  @font-face {
+    font-family: DM;
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url("{{ 'waio-dm-sans.woff2' | asset_url }}") format("woff2");
+  }
+
+  :root {
+    --red: {{ settings.waio_color_accent | default: '#e23c28' }};
+    --deep: {{ settings.waio_color_accent_dark | default: '#a52d1e' }};
+  }
+{% endstyle %}

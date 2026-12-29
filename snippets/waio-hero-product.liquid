@@ -1,0 +1,74 @@
+{% doc %}
+  Outputs one product of the hero: its spot on the photo, its button, or the current price.
+
+  @param {object} block - The product block.
+  @param {boolean} [spot] - Outputs the spot on the photo.
+  @param {boolean} [current] - Outputs the image, name and price of the selected product.
+  @param {boolean} [pressed] - Whether this product is selected.
+
+  @example
+  {% render 'waio-hero-product', block: block, spot: true %}
+{% enddoc %}
+
+{%- liquid
+  assign product = block.settings.product
+  if product != blank
+    assign name = product.title
+    assign price = product.price
+    assign image = product.featured_image | image_url: width: 820
+    assign currency = cart.currency.iso_code
+    assign amount = price | money
+  else
+    capture name
+      render 'waio-sample-product', id: block.settings.sample, field: 'name'
+    endcapture
+    capture price
+      render 'waio-sample-product', id: block.settings.sample, field: 'price'
+    endcapture
+    capture image
+      render 'waio-sample-product', id: block.settings.sample, field: 'image'
+    endcapture
+    assign price = price | strip | plus: 0
+    assign currency = 'USD'
+    assign amount = price | divided_by: 100 | prepend: '$' | append: '.00'
+  endif
+  assign name = name | strip | escape
+  assign image = image | strip
+-%}
+
+{%- if spot -%}
+  <button
+    type="button"
+    class="spot"
+    data-p="{{ block.id }}"
+    aria-pressed="{{ pressed }}"
+    style="left:{{ block.settings.left }}%;top:{{ block.settings.top }}%"
+    aria-label="Show the price of {{ name }}"
+    {{ block.shopify_attributes }}
+  ><span class="spot-label"><small>{{ name }}</small><strong>{{ amount }}</strong></span></button>
+{%- elsif current -%}
+  <img
+    id="hImg"
+    src="{{ image }}"
+    alt="{{ name }}"
+    width="820"
+    height="705"
+  >
+  <div class="n">
+    <span id="hName">{{ name }}</span>
+    <div
+      id="hPrice"
+      aria-live="polite"
+    ><b>{{ amount }}</b></div>
+  </div>
+{%- else -%}
+  <button
+    type="button"
+    data-p="{{ block.id }}"
+    data-name="{{ name }}"
+    data-price="{{ price }}"
+    data-currency="{{ currency }}"
+    data-image="{{ image }}"
+    aria-pressed="{{ pressed }}"
+  >{{ name }}</button>
+{%- endif -%}

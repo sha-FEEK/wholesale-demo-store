@@ -1,0 +1,74 @@
+{% doc %}
+  Import map and entry point of the wholesale demo. Only the entry point and what the first screen
+  needs are requested up front; every other module is imported when its section is reached.
+{% enddoc %}
+
+<script type="application/json" id="waio-config">
+  {
+    "images": {
+      "vase": {% capture image %}{% render 'waio-sample-product', id: 'vase', field: 'image' %}{% endcapture %}{{ image | json }},
+      "mug": {% capture image %}{% render 'waio-sample-product', id: 'mug', field: 'image' %}{% endcapture %}{{ image | json }},
+      "towel": {% capture image %}{% render 'waio-sample-product', id: 'towel', field: 'image' %}{% endcapture %}{{ image | json }},
+      "candle": {% capture image %}{% render 'waio-sample-product', id: 'candle', field: 'image' %}{% endcapture %}{{ image | json }},
+      "mug_blue": {% capture image %}{% render 'waio-sample-product', id: 'mug_blue', field: 'image' %}{% endcapture %}{{ image | json }},
+      "mug_green": {% capture image %}{% render 'waio-sample-product', id: 'mug_green', field: 'image' %}{% endcapture %}{{ image | json }},
+      "mug_black": {% capture image %}{% render 'waio-sample-product', id: 'mug_black', field: 'image' %}{% endcapture %}{{ image | json }}
+    }
+  }
+</script>
+
+<script type="importmap">
+  {
+    "imports": {
+      "@waio/app": "{{ 'waio-app.js' | asset_url }}",
+      "@waio/core": "{{ 'waio-core.js' | asset_url }}",
+      "@waio/header": "{{ 'waio-header.js' | asset_url }}",
+      "@waio/hero": "{{ 'waio-hero.js' | asset_url }}",
+      "@waio/demo": "{{ 'waio-demo.js' | asset_url }}",
+      "@waio/toolbox": "{{ 'waio-toolbox.js' | asset_url }}",
+      "@waio/feature-nav": "{{ 'waio-feature-nav.js' | asset_url }}",
+      "@waio/plans": "{{ 'waio-plans.js' | asset_url }}",
+      "@waio/loader": "{{ 'waio-loader.js' | asset_url }}",
+      "@waio/panel": "{{ 'waio-panel.js' | asset_url }}",
+      "@waio/player": "{{ 'waio-player.js' | asset_url }}",
+      "@waio/volume": "{{ 'waio-volume.js' | asset_url }}",
+      "@waio/demo-pricing": "{{ 'waio-demo-pricing.js' | asset_url }}",
+      "@waio/demo-volume": "{{ 'waio-demo-volume.js' | asset_url }}",
+      "@waio/demo-signup": "{{ 'waio-demo-signup.js' | asset_url }}",
+      "@waio/demo-login": "{{ 'waio-demo-login.js' | asset_url }}",
+      "@waio/demo-lock": "{{ 'waio-demo-lock.js' | asset_url }}",
+      "@waio/demo-moq": "{{ 'waio-demo-moq.js' | asset_url }}",
+      "@waio/demo-net": "{{ 'waio-demo-net.js' | asset_url }}",
+      "@waio/demo-quick": "{{ 'waio-demo-quick.js' | asset_url }}",
+      "@waio/demo-csv": "{{ 'waio-demo-csv.js' | asset_url }}",
+      "@waio/demo-indiv": "{{ 'waio-demo-indiv.js' | asset_url }}",
+      "@waio/demo-ivolume": "{{ 'waio-demo-ivolume.js' | asset_url }}",
+      "@waio/demo-order": "{{ 'waio-demo-order.js' | asset_url }}",
+      "@waio/demo-limits": "{{ 'waio-demo-limits.js' | asset_url }}",
+      "@waio/demo-shipping": "{{ 'waio-demo-shipping.js' | asset_url }}",
+      "@waio/demo-fee": "{{ 'waio-demo-fee.js' | asset_url }}",
+      "@waio/demo-create": "{{ 'waio-demo-create.js' | asset_url }}",
+      "@waio/demo-vat": "{{ 'waio-demo-vat.js' | asset_url }}",
+      "@waio/demo-pos": "{{ 'waio-demo-pos.js' | asset_url }}",
+      "@waio/demo-mode": "{{ 'waio-demo-mode.js' | asset_url }}",
+      "@waio/demo-stats": "{{ 'waio-demo-stats.js' | asset_url }}"
+    }
+  }
+</script>
+
+<link
+  rel="modulepreload"
+  href="{{ 'waio-core.js' | asset_url }}"
+>
+<link
+  rel="modulepreload"
+  href="{{ 'waio-header.js' | asset_url }}"
+>
+<link
+  rel="modulepreload"
+  href="{{ 'waio-hero.js' | asset_url }}"
+>
+<script
+  src="{{ 'waio-app.js' | asset_url }}"
+  type="module"
+></script>

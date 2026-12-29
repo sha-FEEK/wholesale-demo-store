@@ -1,0 +1,597 @@
+/* The login demo. */
+#login {
+  background: #f5f4ef;
+}
+
+#login .panel .store {
+  background: #fafaf8 !important;
+}
+
+.access-compare {
+  position: relative;
+  isolation: isolate;
+  border-radius: 17px;
+  overflow: hidden;
+  border: 1px solid #d9d7d4;
+  background: #fff;
+  margin: 8px 0 0;
+}
+
+.compare-layer {
+  padding: 16px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.compare-member {
+  background: #e8f0eb;
+}
+
+.compare-member .prod {
+  border: 0;
+  background: #f8fbf9;
+}
+
+.compare-guest {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+  background: #fff;
+}
+
+.compare-label {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: #4b514e;
+}
+
+.compare-member .compare-label {
+  justify-content: flex-end;
+  color: #275c46;
+}
+
+.compare-layer .grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 9px;
+}
+
+.compare-layer .prod {
+  margin: 0;
+  padding: 9px;
+}
+
+.compare-layer .prod img {
+  aspect-ratio: 1.06;
+  object-fit: contain;
+  background: #eee9e1;
+}
+
+.compare-layer .prod h5 {
+  font-size: 14px;
+}
+
+.compare-layer .hidden {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.compare-layer .price {
+  font-size: 16px;
+}
+
+.compare-seam {
+  position: absolute;
+  left: clamp(2px,var(--reveal),calc(100% - 2px));
+  width: 2px;
+  background: var(--red);
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.compare-seam:before {
+  content: '‹ ›';
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 6px 16px #45211636;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 3;
+  touch-action: pan-y;
+}
+
+.access-compare:focus-within {
+  outline: 3px solid #2f6fdb;
+  outline-offset: 3px;
+}
+
+.compare-help {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #62635f;
+  margin: 5px 0 14px;
+}
+
+.compare-help b {
+  font-weight: 600;
+  text-align: center;
+}
+
+.access-current {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f3eee8;
+  margin: 10px 0;
+}
+
+.access-current.unlocked {
+  background: #e4f2e9;
+  color: #1d663e;
+}
+
+.compare-moving .compare-guest {
+  animation: reveal-sweep .65s ease-out both;
+}
+
+@media (max-width:760px) {
+  .compare-layer {
+    padding: 9px;
+  }
+
+  .compare-layer .grid {
+    gap: 4px;
+  }
+
+  .compare-layer .prod {
+    padding: 5px;
+  }
+
+  .compare-layer .prod h5 {
+    font-size: 12px;
+  }
+
+  .compare-layer .price {
+    font-size: 14px;
+  }
+
+  .compare-layer .hidden {
+    font-size: 11px;
+  }
+
+  .compare-help {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .compare-moving .compare-guest {
+    animation: none !important;
+  }
+}
+
+#login .compare-layer {
+  padding: 13px;
+}
+
+#login .compare-layer .prod {
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #1d1b1710;
+}
+
+#login .compare-layer .prod img {
+  background: #ede7dd;
+  aspect-ratio: 1/1;
+}
+
+#login .compare-layer .prod .hidden {
+  display: block;
+  min-height: 30px;
+  color: #823c2d;
+  background: #f8e9e2;
+  border-radius: 7px;
+  padding: 6px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#login .compare-layer .prod .price {
+  display: block;
+  min-height: 30px;
+  padding: 6px 0;
+  font-weight: 650;
+  color: #205a3f;
+}
+
+#login .compare-seam {
+  width: 3px;
+}
+
+#login .compare-seam:before {
+  width: 44px;
+  height: 44px;
+}
+
+#login .compare-help b {
+  font-size: 13px;
+  color: #443e38;
+}
+
+@media (max-width:760px) {
+  #login .compare-layer {
+    padding: 8px;
+  }
+
+  #login .compare-layer .prod {
+    padding: 5px;
+  }
+
+  #login .compare-layer .prod h5 {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  #login .compare-layer .prod .hidden {
+    font-size: 10.5px;
+    padding: 4px 3px;
+    min-height: 40px;
+  }
+
+  #login .compare-layer .prod .price {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 4px 0;
+  }
+
+  #login .compare-help b {
+    font-size: 11px;
+  }
+
+  #login .top .play {
+    justify-self: start;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+@media (min-width:1001px) and (min-height:600px) {
+  #login .access-compare {
+    min-height: 0;
+    height: min(32vh,335px);
+  }
+
+  #login .compare-help,
+  #login .access-current {
+    margin: 4px 0;
+  }
+}
+
+@media (min-width:1001px) and (max-height:705px) {
+  #login .panel:not(.expanded,.playing) .store {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+  }
+
+  #login .panel:not(.expanded,.playing) .store :is(.yr,.access-compare,.compare-help) {
+    grid-column: 1/-1;
+  }
+
+  #login .panel:not(.expanded,.playing) .access-compare {
+    height: clamp(234px,40svh,274px);
+  }
+
+  #login .access-compare .grid .prod img {
+    height: clamp(116px,20svh,146px);
+    object-fit: cover;
+    object-position: center;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .access-current {
+    height: auto;
+    min-height: 42px;
+    margin: 0;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .store .as {
+    margin: 0;
+  }
+}
+
+@media (min-width:1001px) and (max-height:740px) {
+  #login .wrap .panel:not(.expanded,.playing) .access-compare {
+    height: clamp(200px,34svh,261px);
+    min-height: 0;
+    margin: 0;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .access-compare .grid .prod img {
+    height: clamp(85px,15svh,122px);
+    object-fit: cover;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .access-compare .grid .prod {
+    padding: 5px 7px;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .access-compare .compare-layer {
+    padding: 8px 12px;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .access-compare .compare-layer .grid {
+    margin-top: 6px;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .compare-help {
+    margin: 2px 0;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .two .store {
+    padding-block: 9px;
+    row-gap: 3px;
+  }
+
+  #login .wrap .panel:not(.expanded,.playing) .two .store .as .seg {
+    margin: 0;
+  }
+}
+
+#login .workspace-ui:not(.playing) .rule .field:has(.mw-option) .seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+#login .wrap .panel .store .access-compare {
+  height: auto !important;
+  min-height: 0;
+  margin: 0;
+}
+
+#login .panel .store .access-compare .compare-layer {
+  padding: 10px;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 7px;
+}
+
+#login .panel .store .access-compare .compare-layer .grid {
+  margin: 0;
+  align-items: stretch;
+}
+
+#login .panel .store .access-compare .grid .prod {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 5px;
+  padding: 7px;
+  text-align: center;
+  min-width: 0;
+}
+
+#login .wrap .panel .store .access-compare .grid .prod img {
+  width: 100%;
+  height: clamp(115px,21vh,220px);
+  object-fit: contain;
+  margin: 0;
+}
+
+#login .panel .store .access-compare .grid .prod h5 {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  line-height: 1.2;
+}
+
+#login .panel .store .access-compare .grid .prod :is(.price,.hidden) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  min-height: 36px;
+  line-height: 1.2;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+
+#login .panel .store .access-compare .grid .prod .price {
+  border-radius: 7px;
+  background: #e4f2e9;
+}
+
+#login .wrap .panel .store .as .seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+}
+
+#login .wrap .panel .store .as .seg button {
+  line-height: 1.2;
+  padding-inline: 4px;
+  min-width: 0;
+}
+
+#login .panel .store .access-current {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#login .access-current svg {
+  flex-shrink: 0;
+}
+
+@media (min-width:1001px) {
+  #login .wrap .panel:not(.playing) .two .store {
+    display: grid;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    gap: 7px 12px;
+    align-content: center;
+    align-items: stretch;
+    padding-block: 12px;
+  }
+
+  #login .wrap .panel:not(.playing) .store > :not(.as,.access-current) {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+
+  #login .wrap .panel:not(.playing) .store :is(.as,.access-current) {
+    margin: 0;
+    min-height: 46px;
+    padding: 0;
+    grid-column: auto;
+  }
+
+  #login .wrap .panel:not(.playing) .store .access-current {
+    padding: 5px 9px;
+  }
+
+  #login .wrap .panel:not(.playing) .store .as .seg {
+    height: 100%;
+  }
+}
+
+@media (min-width:1001px) and (max-height:740px) {
+  #login .wrap .panel:not(.playing) .two .store {
+    row-gap: 5px;
+    padding-block: 9px;
+  }
+
+  #login .wrap .panel:not(.playing) .store .access-compare .grid .prod img {
+    height: clamp(97px,16vh,125px);
+  }
+
+  #login .wrap .panel.expanded .store .access-compare .grid .prod img {
+    height: clamp(80px,14vh,106px);
+  }
+
+  #login .wrap .panel.expanded .store>:is(h4,.hd) {
+    display: none;
+  }
+}
+
+@media (max-width:1000px) {
+  #login .wrap .panel .two .store {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-block: 12px;
+  }
+
+  #login .wrap .panel .two .store>:is(.access-current,.as,.yr,.compare-help) {
+    margin: 0;
+  }
+
+  #login .wrap .panel .two .store .as .seg button {
+    min-height: 42px;
+    white-space: normal;
+  }
+}
+
+@media (max-width:600px) {
+  #login .wrap .panel .store .access-compare .compare-layer {
+    padding: 7px;
+  }
+
+  #login .wrap .panel .store .access-compare .grid .prod {
+    padding: 4px;
+  }
+
+  #login .wrap .panel .store .access-compare .grid .prod img {
+    height: clamp(76px,23vw,124px);
+  }
+
+  #login .wrap .panel .store .access-compare .grid .prod h5 {
+    min-height: 29px;
+    font-size: 12px;
+  }
+
+  #login .wrap .panel .store .access-compare .grid .prod :is(.price,.hidden) {
+    min-height: 43px;
+    padding: 4px 2px;
+  }
+
+  #login .wrap .panel .store .access-compare .grid .prod .hidden {
+    font-size: 11px;
+  }
+
+  #login .wrap .panel .store .access-current {
+    padding: 10px;
+    min-height: 43px;
+    font-size: 14px;
+  }
+
+  #login .wrap .panel .store .as .seg button {
+    font-size: 13px;
+  }
+}
+
+#login .wrap .panel .store .access-compare .compare-layer .grid {
+  padding: 0;
+}
+
+#login .wrap .panel .store .as .seg button .l {
+  white-space: normal;
+}
+
+@media (min-width:1001px) and (max-height:740px) {
+  #login .wrap .panel:not(.playing) .two .store .compare-help {
+    display: none;
+  }
+
+  #login .wrap .panel:not(.playing) .two .store .access-compare .compare-layer {
+    padding: 7px;
+    gap: 5px;
+  }
+
+  #login .wrap .panel:not(.playing) .two .store .access-compare .grid .prod {
+    padding: 5px;
+  }
+
+  #login .wrap .panel:not(.playing) .two .store .access-compare .grid .prod :is(.hidden,.price) {
+    min-height: 31px;
+  }
+
+  #login .wrap .panel:not(.playing) .two .store .as .seg button {
+    font-size: 14px;
+  }
+}
+
+@keyframes reveal-sweep{from{clip-path:inset(0 calc(100% - var(--before-reveal)) 0 0)}to{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}}

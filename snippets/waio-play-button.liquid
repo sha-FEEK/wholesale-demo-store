@@ -1,0 +1,17 @@
+{% doc %}
+  Outputs the button that plays a feature's guided demo inside its panel.
+
+  @param {string} id - The feature id.
+  @param {string} [label] - The button text.
+
+  @example
+  {% render 'waio-play-button', id: 'pricing', label: 'Watch demo' %}
+{% enddoc %}
+
+{%- assign text = label | default: 'Watch demo' | escape -%}
+<button
+  type="button"
+  class="play"
+  data-for="{{ id }}"
+  data-say="{{ text }}"
+><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>{{ text }}<small>{% render 'waio-feature', id: id, field: 'seconds' %}s</small></button>

@@ -1,0 +1,103 @@
+<section class="sec">
+  <div class="wrap faq">
+    <div>
+      <p class="eb">{{ section.settings.eyebrow | escape }}</p>
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.link_label != blank -%}
+        <p class="faq-link">
+          <a
+            href="{{ section.settings.link | default: 'https://docs.digitalcoo.com/wholesale-all-in-one' }}"
+            target="_blank"
+            rel="noopener"
+          >{{ section.settings.link_label | escape }}</a>
+        </p>
+      {%- endif -%}
+    </div>
+    <div>
+      {%- for block in section.blocks -%}
+        <details
+          {% if block.settings.open %}
+            open
+          {% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <summary>{{ block.settings.question | escape }}</summary>
+          {{ block.settings.answer }}
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Demo questions",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label above the heading",
+      "default": "Good to know"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Before you start."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Open the help center"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link",
+      "info": "Empty: the help center of the app."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Does it work with my theme?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Turn on the app embed in your theme editor to start.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open at first",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Demo questions",
+      "blocks": [
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

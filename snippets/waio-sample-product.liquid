@@ -1,0 +1,42 @@
+{% doc %}
+  Outputs one fact about a sample product of the demos.
+
+  @param {string} id - One of: vase, mug, towel, candle, mug_blue, mug_green, mug_black.
+  @param {string} field - One of: name, price (in cents), image.
+
+  @example
+  {% render 'waio-sample-product', id: 'vase', field: 'image' %}
+{% enddoc %}
+
+{%- liquid
+  case id
+    when 'vase'
+      assign name = 'Stoneware Vase'
+      assign price = 12000
+    when 'mug'
+      assign name = 'Glazed Mug'
+      assign price = 2000
+    when 'towel'
+      assign name = 'Linen Tea Towel'
+      assign price = 600
+    when 'candle'
+      assign name = 'Soy Candle'
+      assign price = 1600
+  endcase
+
+  case field
+    when 'name'
+      echo name
+    when 'price'
+      echo price
+    when 'image'
+      assign setting = 'waio_image_' | append: id
+      assign picture = settings[setting]
+      if picture != blank
+        echo picture | image_url: width: 820
+      else
+        assign file = 'waio-' | append: id | append: '.jpg' | replace: '_', '-'
+        echo file | asset_url
+      endif
+  endcase
+-%}

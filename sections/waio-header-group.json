@@ -1,0 +1,85 @@
+{
+  "type": "header",
+  "name": "Demo header",
+  "sections": {
+    "header": {
+      "type": "waio-header",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Wholesale pricing",
+            "link": "#pricing"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Volume pricing",
+            "link": "#volume"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Extra features",
+            "link": "#extra"
+          }
+        },
+        "demos_menu_4": {
+          "type": "demos_menu",
+          "settings": {
+            "label": "All demos"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Plans",
+            "link": "#plans"
+          }
+        },
+        "demo_group_6": {
+          "type": "demo_group",
+          "settings": {
+            "title": "Most used",
+            "features": "pricing, volume, signup"
+          }
+        },
+        "demo_group_7": {
+          "type": "demo_group",
+          "settings": {
+            "title": "Extra features",
+            "features": "login, lock, moq, net, quick, csv"
+          }
+        },
+        "demo_group_8": {
+          "type": "demo_group",
+          "settings": {
+            "title": "More settings",
+            "features": "indiv, ivolume, order, limits, shipping, fee, create, vat, pos, mode, stats"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "demos_menu_4",
+        "link_5",
+        "demo_group_6",
+        "demo_group_7",
+        "demo_group_8"
+      ],
+      "settings": {
+        "logo_text": "Wholesale",
+        "logo_highlight": "All In One",
+        "button_label": "Get now",
+        "show_full_screen": true
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

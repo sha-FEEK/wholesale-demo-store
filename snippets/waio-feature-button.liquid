@@ -1,0 +1,29 @@
+{% doc %}
+  Outputs a button that opens a feature's demo.
+
+  @param {string} id - The feature id.
+  @param {string} [label] - Replaces the feature's name.
+  @param {boolean} [card] - Marks the button as a card that shows which feature is open.
+  @param {string} [attributes] - Extra attributes, such as the block's editor attributes.
+
+  @example
+  {% render 'waio-feature-button', id: 'net' %}
+{% enddoc %}
+
+{%- capture icon -%}{%- render 'waio-feature', id: id, field: 'icon' -%}{%- endcapture -%}
+<button
+  type="button"
+  data-go="{{ id }}"
+  {% if card %}
+    data-feature-card
+  {% endif %}
+  {{ attributes }}
+>
+  {%- render 'waio-icon', name: icon -%}
+  <span>
+    {%- if label != blank -%}
+      {{- label | escape -}}
+    {%- else -%}
+      {%- render 'waio-feature', id: id, field: 'name' -%}
+    {%- endif -%}
+  </span></button>

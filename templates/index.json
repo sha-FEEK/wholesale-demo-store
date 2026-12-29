@@ -1,282 +1,986 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
+  "layout": "waio",
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "hero": {
+      "type": "waio-hero",
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "hotspot_1": {
+          "type": "hotspot",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "sample": "vase",
+            "left": 33,
+            "top": 48
+          }
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "hotspot_2": {
+          "type": "hotspot",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0, 0, 0, 0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
+            "sample": "mug",
+            "left": 74,
+            "top": 71
+          }
         }
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
+        "hotspot_1",
+        "hotspot_2"
       ],
-      "name": "t:names.hero",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "tag": "Built for Shopify",
+        "heading": "Sell wholesale.",
+        "heading_highlight": "On your terms.",
+        "text": "Set prices for each buyer, approve signups and offer volume discounts in Shopify. Switch to Wholesale to see the savings.",
+        "button_label": "Explore the live demo",
+        "button_link": "#pricing",
+        "play_label": "Watch guided demo",
+        "feature": "pricing",
+        "image_label": "Live price preview",
+        "retail_label": "Retail",
+        "wholesale_label": "Wholesale",
+        "discount": 25
       }
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+    "quick_links": {
+      "type": "waio-quick-links",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
+        "feature_1": {
+          "type": "feature",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+            "feature": "pricing",
+            "label": ""
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "feature_2": {
+          "type": "feature",
           "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+            "feature": "volume",
+            "label": ""
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "feature": "signup",
+            "label": ""
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "feature": "login",
+            "label": ""
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "feature": "net",
+            "label": ""
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "feature": "quick",
+            "label": ""
+          }
         }
       },
-      "name": "t:names.featured_collection",
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6"
+      ],
+      "settings": {}
+    },
+    "pricing": {
+      "type": "waio-demo",
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "feature": "pricing",
+        "eyebrow": "",
+        "heading": "Give wholesale buyers a different price.",
+        "text": "Apply a discount to a customer tag, then compare retail and wholesale prices.",
+        "play_label": "Watch demo",
+        "background": "plain",
+        "anchor": ""
+      }
+    },
+    "volume": {
+      "type": "waio-demo",
+      "settings": {
+        "feature": "volume",
+        "eyebrow": "",
+        "heading": "Buy more, save more.",
+        "text": "Set price breaks and change the quantity to see the unit price and savings.",
+        "play_label": "Watch demo",
+        "background": "alt",
+        "anchor": ""
+      }
+    },
+    "signup": {
+      "type": "waio-demo",
+      "settings": {
+        "feature": "signup",
+        "eyebrow": "",
+        "heading": "Approve your next wholesale buyer.",
+        "text": "Choose how to review applications, publish the form and follow a buyer through sign-in.",
+        "play_label": "Watch demo",
+        "background": "plain",
+        "anchor": ""
+      }
+    },
+    "features": {
+      "type": "waio-feature-nav",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "feature": "login",
+            "label": ""
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "feature": "lock",
+            "label": ""
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "feature": "moq",
+            "label": ""
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "feature": "net",
+            "label": ""
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "feature": "quick",
+            "label": ""
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "feature": "csv",
+            "label": ""
+          }
+        },
+        "more_7": {
+          "type": "more",
+          "settings": {
+            "feature": "indiv",
+            "label": ""
+          }
+        },
+        "more_8": {
+          "type": "more",
+          "settings": {
+            "feature": "ivolume",
+            "label": ""
+          }
+        },
+        "more_9": {
+          "type": "more",
+          "settings": {
+            "feature": "order",
+            "label": ""
+          }
+        },
+        "more_10": {
+          "type": "more",
+          "settings": {
+            "feature": "limits",
+            "label": ""
+          }
+        },
+        "more_11": {
+          "type": "more",
+          "settings": {
+            "feature": "shipping",
+            "label": ""
+          }
+        },
+        "more_12": {
+          "type": "more",
+          "settings": {
+            "feature": "fee",
+            "label": ""
+          }
+        },
+        "more_13": {
+          "type": "more",
+          "settings": {
+            "feature": "create",
+            "label": ""
+          }
+        },
+        "more_14": {
+          "type": "more",
+          "settings": {
+            "feature": "vat",
+            "label": ""
+          }
+        },
+        "more_15": {
+          "type": "more",
+          "settings": {
+            "feature": "pos",
+            "label": ""
+          }
+        },
+        "more_16": {
+          "type": "more",
+          "settings": {
+            "feature": "mode",
+            "label": ""
+          }
+        },
+        "more_17": {
+          "type": "more",
+          "settings": {
+            "feature": "stats",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6",
+        "more_7",
+        "more_8",
+        "more_9",
+        "more_10",
+        "more_11",
+        "more_12",
+        "more_13",
+        "more_14",
+        "more_15",
+        "more_16",
+        "more_17"
+      ],
+      "settings": {
+        "eyebrow": "Extra features",
+        "heading": "Explore all features.",
+        "text": "Choose a feature to open its interactive demo.",
+        "more_label": "Explore more",
+        "more_placeholder": "More features",
+        "anchor": "extra"
+      }
+    },
+    "login": {
+      "type": "waio-demo",
+      "settings": {
+        "feature": "login",
+        "eyebrow": "",
+        "heading": "Who can see your prices?",
+        "text": "Drag the divider between the guest message and the price a signed-in buyer sees.",
+        "play_label": "Watch demo",
+        "background": "scene",
+        "anchor": ""
+      }
+    },
+    "net": {
+      "type": "waio-demo",
+      "settings": {
+        "feature": "net",
+        "eyebrow": "",
+        "heading": "Let eligible buyers pay later.",
+        "text": "Choose a payment term and place a sample order to check the invoice due date.",
+        "play_label": "Watch demo",
+        "background": "scene",
+        "anchor": ""
+      }
+    },
+    "quick_order": {
+      "type": "waio-demo",
+      "settings": {
+        "feature": "quick",
+        "eyebrow": "",
+        "heading": "Fill a cart from one page.",
+        "text": "Choose who can use the form, enter quantities for two products and update the cart in one click.",
+        "play_label": "Watch demo",
+        "background": "scene",
+        "anchor": "quick-order"
+      }
+    },
+    "toolbox": {
+      "type": "waio-toolbox",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "feature": "lock",
+            "name": "",
+            "text": "Choose a product to hide, then switch between a guest and a buyer with the wholesale tag.",
+            "show_help": true
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "feature": "moq",
+            "name": "",
+            "text": "Set the minimum to six and try checking out with a mix of sizes.",
+            "show_help": true
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "feature": "csv",
+            "name": "",
+            "text": "Import sample prices by variant SKU, review the draft and publish it.",
+            "show_help": false
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "feature": "indiv",
+            "name": "",
+            "text": "Enter separate prices for Wholesale and VIP customers on a single product.",
+            "show_help": false
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "feature": "ivolume",
+            "name": "",
+            "text": "Choose an item and customer tag, then test the price breaks for that buyer.",
+            "show_help": false
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "feature": "order",
+            "name": "",
+            "text": "Adjust the cart total to see when the order discount applies.",
+            "show_help": false
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "feature": "limits",
+            "name": "",
+            "text": "Add products to see how much more the buyer needs to order.",
+            "show_help": false
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "feature": "shipping",
+            "name": "",
+            "text": "Set a shipping charge and test it above and below the minimum spend.",
+            "show_help": false
+          }
+        },
+        "feature_9": {
+          "type": "feature",
+          "settings": {
+            "feature": "fee",
+            "name": "",
+            "text": "Compare a fixed fee with a percentage of the order subtotal.",
+            "show_help": false
+          }
+        },
+        "feature_10": {
+          "type": "feature",
+          "settings": {
+            "feature": "create",
+            "name": "",
+            "text": "Select a buyer and apply their wholesale pricing to a draft order.",
+            "show_help": false
+          }
+        },
+        "feature_11": {
+          "type": "feature",
+          "settings": {
+            "feature": "vat",
+            "name": "",
+            "text": "Compare the prices guests and wholesale buyers see on the same item.",
+            "show_help": false
+          }
+        },
+        "feature_12": {
+          "type": "feature",
+          "settings": {
+            "feature": "pos",
+            "name": "",
+            "text": "Add a customer to the sale and check the discount before payment.",
+            "show_help": false
+          }
+        },
+        "feature_13": {
+          "type": "feature",
+          "settings": {
+            "feature": "mode",
+            "name": "",
+            "text": "Try Test Mode, check your preview and switch to Live Mode for eligible customers.",
+            "show_help": false
+          }
+        },
+        "feature_14": {
+          "type": "feature",
+          "settings": {
+            "feature": "stats",
+            "name": "",
+            "text": "Compare sample orders, sales and average order value over 30 and 60 days.",
+            "show_help": false
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8",
+        "feature_9",
+        "feature_10",
+        "feature_11",
+        "feature_12",
+        "feature_13",
+        "feature_14"
+      ],
+      "settings": {
+        "eyebrow": "More tools",
+        "heading": "Explore more features.",
+        "text": "Choose a tool to try a sample order or price rule.",
+        "select_label": "Choose a feature",
+        "play_label": "Watch demo",
+        "help_text": "Our team can help set it up for you."
+      }
+    },
+    "plans": {
+      "type": "waio-plans",
+      "blocks": {
+        "plan_1": {
+          "type": "plan",
+          "settings": {
+            "name": "Basic",
+            "text": "Start selling wholesale",
+            "monthly": "24.00",
+            "yearly": "20.00",
+            "yearly_total": "240",
+            "recommended": false,
+            "button_label": "Get now"
+          }
+        },
+        "plan_2": {
+          "type": "plan",
+          "settings": {
+            "name": "Professional",
+            "text": "More control over wholesale orders",
+            "monthly": "29.00",
+            "yearly": "24.17",
+            "yearly_total": "290",
+            "recommended": true,
+            "button_label": "Get now"
+          }
+        },
+        "plan_3": {
+          "type": "plan",
+          "settings": {
+            "name": "Business",
+            "text": "Broader selling and pricing flexibility",
+            "monthly": "39.00",
+            "yearly": "32.50",
+            "yearly_total": "390",
+            "recommended": false,
+            "button_label": "Get now"
+          }
+        },
+        "plan_group_4": {
+          "type": "plan_group",
+          "settings": {
+            "title": "Pricing"
+          }
+        },
+        "plan_feature_5": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Wholesale pricing",
+            "note": "",
+            "from": "0",
+            "feature": "pricing",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_6": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Individual pricing",
+            "note": "",
+            "from": "0",
+            "feature": "indiv",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_7": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Common volume pricing",
+            "note": "",
+            "from": "0",
+            "feature": "volume",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_8": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Individual volume pricing",
+            "note": "",
+            "from": "1",
+            "feature": "ivolume",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_9": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Order level discounts",
+            "note": "",
+            "from": "2",
+            "feature": "order",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_10": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Discounts for everyone",
+            "note": "",
+            "from": "2",
+            "feature": "none",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_11": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Market-specific pricing",
+            "note": "",
+            "from": "0",
+            "feature": "none",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_12": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "VAT Incl. / Excl. Prices",
+            "note": "",
+            "from": "0",
+            "feature": "vat",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_13": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Bulk import/export",
+            "note": "Up to 5,000 products",
+            "from": "2",
+            "feature": "csv",
+            "hide_on_last": false
+          }
+        },
+        "plan_group_14": {
+          "type": "plan_group",
+          "settings": {
+            "title": "Customers and access"
+          }
+        },
+        "plan_feature_15": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Wholesale signup form",
+            "note": "10 forms",
+            "from": "0",
+            "feature": "signup",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_16": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Customer approval",
+            "note": "",
+            "from": "0",
+            "feature": "signup",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_17": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Tax exemption on signup",
+            "note": "",
+            "from": "0",
+            "feature": "none",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_18": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Login to view prices",
+            "note": "",
+            "from": "1",
+            "feature": "login",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_19": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Manage lock",
+            "note": "",
+            "from": "1",
+            "feature": "lock",
+            "hide_on_last": false
+          }
+        },
+        "plan_group_20": {
+          "type": "plan_group",
+          "settings": {
+            "title": "Orders and checkout"
+          }
+        },
+        "plan_feature_21": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Wholesale orders",
+            "note": "Unlimited",
+            "from": "0",
+            "feature": "none",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_22": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Net terms",
+            "note": "",
+            "from": "0",
+            "feature": "net",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_23": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Quick Order Form",
+            "note": "",
+            "from": "0",
+            "feature": "quick",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_24": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Create wholesale order",
+            "note": "",
+            "from": "0",
+            "feature": "create",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_25": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Order fee",
+            "note": "",
+            "from": "0",
+            "feature": "fee",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_26": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Advanced MOQ",
+            "note": "",
+            "from": "1",
+            "feature": "moq",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_27": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Order limit for tagged or logged-in customers",
+            "note": "",
+            "from": "1",
+            "feature": "limits",
+            "hide_on_last": true
+          }
+        },
+        "plan_feature_28": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Manage shipping",
+            "note": "",
+            "from": "1",
+            "feature": "shipping",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_29": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Order limit for all customers, including guests",
+            "note": "",
+            "from": "2",
+            "feature": "none",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_30": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Draft Order shipping for all customers",
+            "note": "",
+            "from": "2",
+            "feature": "none",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_31": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Standard Checkout shipping for all customer groups",
+            "note": "",
+            "from": "1",
+            "feature": "none",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_32": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Shopify POS",
+            "note": "",
+            "from": "2",
+            "feature": "pos",
+            "hide_on_last": false
+          }
+        },
+        "plan_group_33": {
+          "type": "plan_group",
+          "settings": {
+            "title": "Tools"
+          }
+        },
+        "plan_feature_34": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "App mode",
+            "note": "",
+            "from": "0",
+            "feature": "mode",
+            "hide_on_last": false
+          }
+        },
+        "plan_feature_35": {
+          "type": "plan_feature",
+          "settings": {
+            "name": "Analytics",
+            "note": "",
+            "from": "0",
+            "feature": "stats",
+            "hide_on_last": false
+          }
+        },
+        "note_36": {
+          "type": "note",
+          "settings": {
+            "title": "14-day free trial for eligible stores",
+            "text": "On every paid plan."
+          }
+        },
+        "note_37": {
+          "type": "note",
+          "settings": {
+            "title": "Change plan anytime",
+            "text": "Unused trial days move with you."
+          }
+        },
+        "note_38": {
+          "type": "note",
+          "settings": {
+            "title": "Free for development stores",
+            "text": "Build and test with the Basic features."
+          }
+        }
+      },
+      "block_order": [
+        "plan_1",
+        "plan_2",
+        "plan_3",
+        "plan_group_4",
+        "plan_feature_5",
+        "plan_feature_6",
+        "plan_feature_7",
+        "plan_feature_8",
+        "plan_feature_9",
+        "plan_feature_10",
+        "plan_feature_11",
+        "plan_feature_12",
+        "plan_feature_13",
+        "plan_group_14",
+        "plan_feature_15",
+        "plan_feature_16",
+        "plan_feature_17",
+        "plan_feature_18",
+        "plan_feature_19",
+        "plan_group_20",
+        "plan_feature_21",
+        "plan_feature_22",
+        "plan_feature_23",
+        "plan_feature_24",
+        "plan_feature_25",
+        "plan_feature_26",
+        "plan_feature_27",
+        "plan_feature_28",
+        "plan_feature_29",
+        "plan_feature_30",
+        "plan_feature_31",
+        "plan_feature_32",
+        "plan_group_33",
+        "plan_feature_34",
+        "plan_feature_35",
+        "note_36",
+        "note_37",
+        "note_38"
+      ],
+      "settings": {
+        "eyebrow": "Plans",
+        "heading": "Choose your plan.",
+        "show_yearly": true,
+        "yearly_note": "2 months free on yearly",
+        "saving": "2 months free",
+        "compare_label": "Compare all features",
+        "footnote": "Prices are in USD, as listed in December 2026.",
+        "anchor": "plans"
+      }
+    },
+    "questions": {
+      "type": "waio-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I sell retail and wholesale from one store?",
+            "answer": "<p>Yes. General customers see retail prices, and approved customers see wholesale prices in the same store.</p>",
+            "open": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between Manage lock and Login to view prices?",
+            "answer": "<p>Manage lock hides the product, collection or page completely. Login to view prices keeps the product visible and hides only the price and the purchase button.</p>",
+            "open": false
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use Wholesale pricing and Volume pricing together?",
+            "answer": "<p>Only one product rule applies to each item, in a fixed priority order. Individual rules come before Common rules. Order level discounts can be added on top.</p>",
+            "open": false
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Does it work with my theme?",
+            "answer": "<p>Turn on the app embed in your theme editor to start. If your theme is not on the supported list, our team integrates it for you.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Before you start.",
+        "link_label": "Open the help center"
+      }
+    },
+    "call_to_action": {
+      "type": "waio-cta",
+      "blocks": {
+        "button_1": {
+          "type": "button",
+          "settings": {
+            "label": "Get now",
+            "primary": true,
+            "link_to": "app"
+          }
+        },
+        "button_2": {
+          "type": "button",
+          "settings": {
+            "label": "Contact support",
+            "primary": false,
+            "link_to": "support"
+          }
+        }
+      },
+      "block_order": [
+        "button_1",
+        "button_2"
+      ],
+      "settings": {
+        "heading": "Set it up yourself, or let us help.",
+        "text": "Send us your store link and tell us what you need. Our support team will help you set up the app."
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "hero",
+    "quick_links",
+    "pricing",
+    "volume",
+    "signup",
+    "features",
+    "login",
+    "net",
+    "quick_order",
+    "toolbox",
+    "plans",
+    "questions",
+    "call_to_action"
   ]
 }

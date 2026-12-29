@@ -1,0 +1,94 @@
+<div class="wrap">
+  <a
+    class="logo"
+    href="{% if template.name == 'index' %}#top{% else %}{{ routes.root_url }}{% endif %}"
+    aria-label="{{ section.settings.logo_text | append: ' ' | append: section.settings.logo_highlight | escape }} home"
+  >
+    {%- if section.settings.logo != blank -%}
+      <img
+        src="{{ section.settings.logo | image_url: height: 84 }}"
+        alt=""
+        width="{{ section.settings.logo.width }}"
+        height="{{ section.settings.logo.height }}"
+        loading="lazy"
+        style="height:28px"
+      >
+    {%- else -%}
+      <img
+        src="{{ 'waio-logo.png' | asset_url }}"
+        alt=""
+        width="258"
+        height="302"
+        loading="lazy"
+        style="height:28px"
+      >
+    {%- endif -%}
+    <span>{{ section.settings.logo_text | escape }} <em>{{ section.settings.logo_highlight | escape }}</em></span></a>
+  <span>{{ section.settings.note | escape }}</span>
+  {%- for block in section.blocks -%}
+    <a
+      href="{{ block.settings.link | default: settings.waio_support_url | default: 'https://support.digitalcoo.com/hc/en-us/requests/new' }}"
+      target="_blank"
+      rel="noopener"
+      {{ block.shopify_attributes }}
+    >{{ block.settings.label | escape }}</a>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Demo footer",
+  "tag": "footer",
+  "limit": 1,
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "Wholesale"
+    },
+    {
+      "type": "text",
+      "id": "logo_highlight",
+      "label": "Highlighted logo text",
+      "default": "All In One"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Text",
+      "default": "By DigitalCoo. Products and prices here are samples."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Contact support"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Empty: the support link from Theme settings > Wholesale demo."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
