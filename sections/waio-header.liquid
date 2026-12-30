@@ -1,0 +1,178 @@
+<div
+  class="wrap"
+  data-waio="header"
+>
+  <a
+    class="logo"
+    href="{% if template.name == 'index' %}#top{% else %}{{ routes.root_url }}{% endif %}"
+    aria-label="{{ section.settings.logo_text | append: ' ' | append: section.settings.logo_highlight | escape }} home"
+  >
+    {%- if section.settings.logo != blank -%}
+      <img
+        src="{{ section.settings.logo | image_url: height: 108 }}"
+        alt=""
+        width="{{ section.settings.logo.width }}"
+        height="{{ section.settings.logo.height }}"
+      >
+    {%- else -%}
+      <img
+        src="{{ 'waio-logo.png' | asset_url }}"
+        alt=""
+        width="258"
+        height="302"
+      >
+    {%- endif -%}
+    <span>{{ section.settings.logo_text | escape }} <em>{{ section.settings.logo_highlight | escape }}</em></span></a>
+
+  {%- assign groups = section.blocks | where: 'type', 'demo_group' -%}
+  <nav
+    class="main"
+    aria-label="Main"
+  >
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'link' -%}
+          <a
+            href="{{ block.settings.link | escape }}"
+            {{ block.shopify_attributes }}
+          >{{ block.settings.label | escape }}</a>
+        {%- when 'demos_menu' -%}
+          <details
+            id="menu"
+            {{ block.shopify_attributes }}
+          >
+            <summary>
+              {{- block.settings.label | escape }} {% render 'waio-icon', name: 'chevron' -%}
+            </summary>
+            <div id="mega">
+              {%- for group in groups -%}
+                <div {{ group.shopify_attributes }}>
+                  <h4>{{ group.settings.title | escape }}</h4>
+                  {%- assign ids = group.settings.features | replace: ' ', '' | split: ',' -%}
+                  {%- for id in ids -%}
+                    {%- render 'waio-feature-button', id: id -%}
+                  {%- endfor -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          </details>
+      {%- endcase -%}
+    {%- endfor -%}
+  </nav>
+
+  {%- if section.settings.show_full_screen -%}
+    <button
+      type="button"
+      id="expandScreen"
+      aria-label="Enter full screen"
+      aria-pressed="false"
+      title="Full screen"
+    ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path class="enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="exit" d="M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5"/></svg></button>
+  {%- endif -%}
+
+  {%- render 'waio-install-button', class: 'red sm shake', label: section.settings.button_label -%}
+</div>
+<div id="line"></div>
+
+{% schema %}
+{
+  "name": "Demo header",
+  "tag": "header",
+  "limit": 1,
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "Wholesale"
+    },
+    {
+      "type": "text",
+      "id": "logo_highlight",
+      "label": "Highlighted logo text",
+      "default": "All In One"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Get now",
+      "info": "The link is set in Theme settings > Wholesale demo."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_full_screen",
+      "label": "Show full screen button",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Plans"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Link",
+          "default": "#plans",
+          "info": "A section of the demo such as #pricing, a feature such as #moq, or a web address."
+        }
+      ]
+    },
+    {
+      "type": "demos_menu",
+      "name": "All demos menu",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "All demos"
+        },
+        {
+          "type": "paragraph",
+          "content": "Its columns come from the \"Menu column\" blocks."
+        }
+      ]
+    },
+    {
+      "type": "demo_group",
+      "name": "Menu column",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Most used"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features",
+          "default": "pricing, volume, signup",
+          "info": "Separate with commas: pricing, volume, signup, login, lock, moq, net, quick, csv, indiv, ivolume, order, limits, shipping, fee, create, vat, pos, mode, stats."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

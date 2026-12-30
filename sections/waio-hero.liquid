@@ -1,0 +1,354 @@
+{%- liquid
+  assign hotspots = section.blocks | where: 'type', 'hotspot'
+  assign first = hotspots.first
+  assign rate = section.settings.discount
+  assign progress = rate | minus: 5 | times: 100.0 | divided_by: 45
+-%}
+
+<div
+  class="wrap"
+  data-waio="hero"
+>
+  <div class="txt">
+    {%- if section.settings.tag != blank -%}
+      <p class="tag">
+        {%- render 'waio-icon', name: 'gem' -%}
+        {{- section.settings.tag | escape -}}
+      </p>
+    {%- endif -%}
+    <h1>{{ section.settings.heading | escape }} <em>{{ section.settings.heading_highlight | escape }}</em></h1>
+    <p>{{ section.settings.text | escape }}</p>
+    <div class="cta">
+      <a
+        class="pill red try"
+        href="{{ section.settings.button_link | escape }}"
+      >{{ section.settings.button_label | escape }}<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      {%- if section.settings.play_label != blank -%}
+        <button
+          type="button"
+          class="play"
+          id="heroPlay"
+          data-go="{{ section.settings.feature }}"
+          data-go-play
+        ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>{{ section.settings.play_label | escape }}<small>
+          {%- render 'waio-feature', id: section.settings.feature, field: 'seconds' -%}
+          s</small></button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if first != blank -%}
+    <div class="shot">
+      <div class="frame">
+        <div class="ml-live-label"><i></i> {{ section.settings.image_label | escape }}</div>
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1300
+            | image_tag: widths: '400, 650, 900, 1300', sizes: '(min-width: 901px) 48vw, 100vw', fetchpriority: 'high', loading: 'eager'
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'waio-hero.jpg' | asset_url }}"
+            alt="Stoneware vase with red brush strokes beside a red mug on a red table"
+            width="1300"
+            height="1170"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+        {%- for block in hotspots -%}
+          {%- render 'waio-hero-product', block: block, spot: true, pressed: forloop.first -%}
+        {%- endfor -%}
+      </div>
+      <div class="hc">
+        <div
+          class="hero-choose"
+          role="group"
+          aria-label="Choose a product"
+        >
+          {%- for block in hotspots -%}
+            {%- render 'waio-hero-product', block: block, pressed: forloop.first -%}
+          {%- endfor -%}
+        </div>
+        <div class="r">
+          {%- render 'waio-hero-product', block: first, current: true -%}
+          <div
+            class="sw"
+            id="hSeg"
+            role="group"
+            aria-label="Choose buyer"
+          ><button
+              type="button"
+              data-buyer="retail"
+              aria-pressed="true"
+            >{{ section.settings.retail_label | escape }}</button><button
+              type="button"
+              data-buyer="wholesale"
+              aria-pressed="false"
+            >{{ section.settings.wholesale_label | escape }}</button></div>
+        </div>
+        <label
+          class="offer-slider"
+          for="heroRate"
+        ><span>Discount</span><input
+            type="range"
+            min="5"
+            max="50"
+            step="5"
+            value="{{ rate }}"
+            id="heroRate"
+            style="--progress:{{ progress }}%"
+          ><output
+            id="rateValue"
+            for="heroRate"
+          >{{ rate }}%</output></label>
+        <div
+          id="hTip"
+          role="status"
+        >Try Wholesale for {{ rate }}% off</div>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Demo hero",
+  "tag": "section",
+  "class": "hero",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Label above the heading",
+      "default": "Built for Shopify"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sell wholesale."
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Highlighted heading",
+      "default": "On your terms."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Set prices for each buyer, approve signups and offer volume discounts in Shopify. Switch to Wholesale to see the savings."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore the live demo"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "#pricing"
+    },
+    {
+      "type": "text",
+      "id": "play_label",
+      "label": "Guided demo button label",
+      "default": "Watch guided demo"
+    },
+    {
+      "type": "select",
+      "id": "feature",
+      "label": "Guided demo",
+      "options": [
+        {
+          "value": "pricing",
+          "label": "Wholesale Pricing"
+        },
+        {
+          "value": "volume",
+          "label": "Volume Pricing"
+        },
+        {
+          "value": "signup",
+          "label": "Wholesale Signup Form"
+        },
+        {
+          "value": "login",
+          "label": "Login to View Prices"
+        },
+        {
+          "value": "lock",
+          "label": "Manage Lock"
+        },
+        {
+          "value": "moq",
+          "label": "Advanced MOQ"
+        },
+        {
+          "value": "net",
+          "label": "Net Terms"
+        },
+        {
+          "value": "quick",
+          "label": "Quick Order Form"
+        },
+        {
+          "value": "csv",
+          "label": "Bulk Import/Export"
+        },
+        {
+          "value": "indiv",
+          "label": "Individual Wholesale Pricing"
+        },
+        {
+          "value": "ivolume",
+          "label": "Individual Volume Pricing"
+        },
+        {
+          "value": "order",
+          "label": "Order Level Discounts"
+        },
+        {
+          "value": "limits",
+          "label": "Order Limit"
+        },
+        {
+          "value": "shipping",
+          "label": "Manage Shipping"
+        },
+        {
+          "value": "fee",
+          "label": "Order Fee"
+        },
+        {
+          "value": "create",
+          "label": "Create Wholesale Order"
+        },
+        {
+          "value": "vat",
+          "label": "VAT Inclusive & Exclusive Prices"
+        },
+        {
+          "value": "pos",
+          "label": "Shopify POS"
+        },
+        {
+          "value": "mode",
+          "label": "App Mode"
+        },
+        {
+          "value": "stats",
+          "label": "Analytics"
+        }
+      ],
+      "default": "pricing"
+    },
+    {
+      "type": "header",
+      "content": "Price preview"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_label",
+      "label": "Image label",
+      "default": "Live price preview"
+    },
+    {
+      "type": "text",
+      "id": "retail_label",
+      "label": "Retail buyer label",
+      "default": "Retail"
+    },
+    {
+      "type": "text",
+      "id": "wholesale_label",
+      "label": "Wholesale buyer label",
+      "default": "Wholesale"
+    },
+    {
+      "type": "range",
+      "id": "discount",
+      "label": "Starting discount",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "default": 25
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Product",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product from your store",
+          "info": "Optional. Shows its name, price and image in place of the sample."
+        },
+        {
+          "type": "select",
+          "id": "sample",
+          "label": "Sample product",
+          "options": [
+            {
+              "value": "vase",
+              "label": "Stoneware Vase"
+            },
+            {
+              "value": "mug",
+              "label": "Glazed Mug"
+            },
+            {
+              "value": "towel",
+              "label": "Linen Tea Towel"
+            },
+            {
+              "value": "candle",
+              "label": "Soy Candle"
+            }
+          ],
+          "default": "vase"
+        },
+        {
+          "type": "range",
+          "id": "left",
+          "label": "Distance from the left",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "top",
+          "label": "Distance from the top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+{
+  "type": "footer",
+  "name": "Demo footer",
+  "sections": {
+    "footer": {
+      "type": "waio-footer",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Contact support"
+          }
+        }
+      },
+      "block_order": [
+        "link_1"
+      ],
+      "settings": {
+        "logo_text": "Wholesale",
+        "logo_highlight": "All In One",
+        "note": "By DigitalCoo. Products and prices here are samples."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

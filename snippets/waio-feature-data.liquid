@@ -1,0 +1,19 @@
+{% doc %}
+  Outputs the data attributes the scripts need to download and play one feature.
+
+  @param {string} id - The feature id.
+  @param {string} [article] - Replaces the link of the feature's help article.
+
+  @example
+  <div {% render 'waio-feature-data', id: 'pricing' %}></div>
+{% enddoc %}
+
+{%- assign full = 'waio-voice-' | append: id | append: '.mp3' -%}
+{%- assign quick = 'waio-voice-' | append: id | append: '-quick.mp3' -%}
+{%- capture styles -%}{%- render 'waio-feature', id: id, field: 'styles' -%}{%- endcapture -%}
+data-styles="{{ styles | strip | asset_url }}"
+data-voice="{{ full | asset_url }}"
+data-voice-quick="{{ quick | asset_url }}"
+{% if article != blank %}
+  data-article="{{ article | escape }}"
+{% endif %}

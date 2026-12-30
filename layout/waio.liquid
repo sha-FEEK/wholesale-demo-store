@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {%- comment -%}
+      Layout of the wholesale app demo. It is separate from theme.liquid so the demo loads none of the
+      storefront's scripts and styles, and the storefront loads none of the demo's.
+    {%- endcomment -%}
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- else -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ 'waio-logo.png' | asset_url }}"
+      >
+    {%- endif -%}
+
+    {%- render 'meta-tags' -%}
+
+    {{ 'waio-dm-sans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {%- render 'waio-theme-styles' -%}
+    {{ 'waio-base.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'waio-hero.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- comment -%}
+      The demo panels start below the first screen, so their styles must not hold back the first paint.
+      The file stays here because the feature stylesheets inside the sections build on it.
+    {%- endcomment -%}
+    <link
+      rel="stylesheet"
+      href="{{ 'waio-panel.css' | asset_url }}"
+      media="print"
+      onload="this.media='all'"
+      data-waio-panel-styles
+    >
+    {%- render 'waio-scripts' -%}
+
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    {% sections 'waio-header-group' %}
+
+    <main id="top">
+      {{ content_for_layout }}
+    </main>
+
+    {%- if settings.waio_floating_button -%}
+      <a
+        id="floatInstall"
+        class="pill red shake"
+        href="{{ settings.waio_install_url | default: 'https://apps.shopify.com/wholesale-all-in-one' }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Get now"
+        title="Get now"
+        hidden
+      ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5zM8 8V6a4 4 0 018 0v2"/><path d="M12 11v6m-3-3h6"/></svg><span>Get now</span></a>
+    {%- endif -%}
+
+    {% sections 'waio-footer-group' %}
+
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      hidden
+    ></div>
+  </body>
+</html>

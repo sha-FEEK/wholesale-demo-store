@@ -1,0 +1,16 @@
+{% doc %}
+  Outputs the call to action that opens the app's listing.
+
+  @param {string} [label] - The button text.
+  @param {string} [class] - Extra classes, for example "red shake".
+
+  @example
+  {% render 'waio-install-button', class: 'red shake' %}
+{% enddoc %}
+
+<a
+  class="pill {{ class }}"
+  href="{{ settings.waio_install_url | default: 'https://apps.shopify.com/wholesale-all-in-one' }}"
+  target="_blank"
+  rel="noopener"
+>{{ label | default: 'Get now' | escape }}</a>

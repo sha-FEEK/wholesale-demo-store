@@ -1,0 +1,139 @@
+<nav
+  class="strip6"
+  aria-label="Popular demos"
+>
+  <div class="wrap">
+    {%- for block in section.blocks -%}
+      {%- render 'waio-feature-button',
+        id: block.settings.feature,
+        label: block.settings.label,
+        attributes: block.shopify_attributes
+      -%}
+    {%- endfor -%}
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Demo quick links",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "max_blocks": 6,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "feature",
+          "label": "Feature",
+          "options": [
+            {
+              "value": "pricing",
+              "label": "Wholesale Pricing"
+            },
+            {
+              "value": "volume",
+              "label": "Volume Pricing"
+            },
+            {
+              "value": "signup",
+              "label": "Wholesale Signup Form"
+            },
+            {
+              "value": "login",
+              "label": "Login to View Prices"
+            },
+            {
+              "value": "lock",
+              "label": "Manage Lock"
+            },
+            {
+              "value": "moq",
+              "label": "Advanced MOQ"
+            },
+            {
+              "value": "net",
+              "label": "Net Terms"
+            },
+            {
+              "value": "quick",
+              "label": "Quick Order Form"
+            },
+            {
+              "value": "csv",
+              "label": "Bulk Import/Export"
+            },
+            {
+              "value": "indiv",
+              "label": "Individual Wholesale Pricing"
+            },
+            {
+              "value": "ivolume",
+              "label": "Individual Volume Pricing"
+            },
+            {
+              "value": "order",
+              "label": "Order Level Discounts"
+            },
+            {
+              "value": "limits",
+              "label": "Order Limit"
+            },
+            {
+              "value": "shipping",
+              "label": "Manage Shipping"
+            },
+            {
+              "value": "fee",
+              "label": "Order Fee"
+            },
+            {
+              "value": "create",
+              "label": "Create Wholesale Order"
+            },
+            {
+              "value": "vat",
+              "label": "VAT Inclusive & Exclusive Prices"
+            },
+            {
+              "value": "pos",
+              "label": "Shopify POS"
+            },
+            {
+              "value": "mode",
+              "label": "App Mode"
+            },
+            {
+              "value": "stats",
+              "label": "Analytics"
+            }
+          ],
+          "default": "pricing"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Empty: the feature's name."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Demo quick links",
+      "blocks": [
+        {
+          "type": "feature"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,106 @@
+<div class="wrap">
+  <section class="end">
+    <div>
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.text | escape }}</p>
+    </div>
+    <div class="row">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.link_to == 'app' -%}
+          {%- assign link = settings.waio_install_url | default: 'https://apps.shopify.com/wholesale-all-in-one' -%}
+        {%- elsif block.settings.link_to == 'support' -%}
+          {%- assign link = settings.waio_support_url | default: 'https://support.digitalcoo.com/hc/en-us/requests/new' -%}
+        {%- else -%}
+          {%- assign link = block.settings.link -%}
+        {%- endif -%}
+        <a
+          class="pill {% if block.settings.primary %}red shake{% else %}out{% endif %}"
+          href="{{ link }}"
+          target="_blank"
+          rel="noopener"
+          {{ block.shopify_attributes }}
+        >{{ block.settings.label | escape }}</a>
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Demo call to action",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Set it up yourself, or let us help."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Send us your store link and tell us what you need. Our support team will help you set up the app."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Get now"
+        },
+        {
+          "type": "checkbox",
+          "id": "primary",
+          "label": "Highlight",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "link_to",
+          "label": "Opens",
+          "options": [
+            {
+              "value": "app",
+              "label": "App listing"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "custom",
+              "label": "Another link"
+            }
+          ],
+          "default": "app"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Another link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Demo call to action",
+      "blocks": [
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

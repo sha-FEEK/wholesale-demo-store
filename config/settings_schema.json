@@ -2117,5 +2117,91 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Wholesale demo",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Links"
+      },
+      {
+        "type": "url",
+        "id": "waio_install_url",
+        "label": "App listing link",
+        "info": "Empty: the Wholesale All In One listing in the Shopify App Store."
+      },
+      {
+        "type": "url",
+        "id": "waio_support_url",
+        "label": "Support link",
+        "info": "Empty: the DigitalCoo support form."
+      },
+      {
+        "type": "checkbox",
+        "id": "waio_floating_button",
+        "label": "Show the install button while a demo plays on small screens",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color",
+        "id": "waio_color_accent",
+        "label": "Accent",
+        "default": "#e23c28"
+      },
+      {
+        "type": "color",
+        "id": "waio_color_accent_dark",
+        "label": "Dark accent",
+        "default": "#a52d1e"
+      },
+      {
+        "type": "header",
+        "content": "Sample product images"
+      },
+      {
+        "type": "paragraph",
+        "content": "Used in every demo. Leave empty to keep the original photos."
+      },
+      {
+        "type": "image_picker",
+        "id": "waio_image_vase",
+        "label": "Stoneware Vase"
+      },
+      {
+        "type": "image_picker",
+        "id": "waio_image_mug",
+        "label": "Glazed Mug, red"
+      },
+      {
+        "type": "image_picker",
+        "id": "waio_image_mug_blue",
+        "label": "Glazed Mug, blue"
+      },
+      {
+        "type": "image_picker",
+        "id": "waio_image_mug_green",
+        "label": "Glazed Mug, green"
+      },
+      {
+        "type": "image_picker",
+        "id": "waio_image_mug_black",
+        "label": "Glazed Mug, black"
+      },
+      {
+        "type": "image_picker",
+        "id": "waio_image_towel",
+        "label": "Linen Tea Towel"
+      },
+      {
+        "type": "image_picker",
+        "id": "waio_image_candle",
+        "label": "Soy Candle"
+      }
+    ]
   }
 ]
